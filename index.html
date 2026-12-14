@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Waqar Ahmed's engineering and software development portfolio. Explore projects in AI, software development, computer architecture, networking and game development.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Waqar Ahmed | Engineering & Technology Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111c2e;
+      --panel2: #152238;
+      --text: #edf3fb;
+      --muted: #a8b6c9;
+      --accent: #63d5c3;
+      --accent2: #7aa8ff;
+      --line: rgba(255,255,255,.11);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 80% 0%, #182b45 0, transparent 38%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .3px; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 22px; color: var(--muted); font-size: .93rem; }
+    .navlinks a:hover, .textlink:hover { color: var(--accent); }
+    .hero { padding: 94px 0 76px; display: grid; grid-template-columns: 1.5fr .8fr; align-items: center; gap: 48px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.08; letter-spacing: -2px; margin: 14px 0 20px; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); font-size: 1.1rem; max-width: 680px; }
+    /* Particle typography is intentionally limited to the hero name canvas. */
+    .name-particles {
+      display: inline-block;
+      width: 1px;
+      height: 1em;
+      vertical-align: -.08em;
+      overflow: visible;
+      cursor: crosshair;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .name-particles:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 5px;
+      border-radius: 4px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 9px; font-weight: 750; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #07151a; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-card { border: 1px solid var(--line); border-radius: 18px; padding: 26px; background: linear-gradient(145deg, rgba(99,213,195,.12), rgba(122,168,255,.07)); }
+    .hero-card .big { font-size: 2.5rem; font-weight: 850; color: var(--accent); line-height: 1; }
+    .hero-card p { color: var(--muted); margin-bottom: 0; }
+    section { padding: 58px 0; }
+    .section-head { margin-bottom: 26px; }
+    .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 4px 0 8px; letter-spacing: -.8px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 15px; padding: 24px; }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { background: rgba(99,213,195,.09); color: #b9f2e9; border: 1px solid rgba(99,213,195,.2); border-radius: 999px; padding: 6px 11px; font-size: .85rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+    .project { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; transition: transform .2s, border-color .2s; }
+    .project:hover { transform: translateY(-4px); border-color: rgba(99,213,195,.55); }
+    .project img { width: 100%; height: 220px; display: block; object-fit: cover; background: #1b2a40; border-bottom: 1px solid var(--line); }
+    .project-body { padding: 21px; }
+    .project h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .project p { color: var(--muted); margin: 0 0 15px; font-size: .95rem; }
+    .project .tags { margin-bottom: 16px; }
+    .course { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+    .course h3 { margin: 0 0 5px; }
+    .course p { color: var(--muted); margin: 0; }
+    .status { color: var(--accent); border: 1px solid rgba(99,213,195,.35); background: rgba(99,213,195,.08); border-radius: 999px; padding: 6px 12px; font-size: .82rem; font-weight: 800; white-space: nowrap; }
+    .course-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; color: var(--muted); font-size: .88rem; }
+    .certificates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .certificate { display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 19px; min-width: 0; }
+    .certificate h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
+    .certificate p { color: var(--muted); margin: 0; font-size: .88rem; }
+    .certificate a { color: var(--accent); font-weight: 750; font-size: .9rem; margin-top: auto; }
+    .certificate a:hover { text-decoration: underline; }
+    .contact { text-align: center; background: linear-gradient(135deg, rgba(99,213,195,.10), rgba(122,168,255,.10)); border: 1px solid var(--line); border-radius: 18px; padding: 42px 24px; }
+    .contact p { color: var(--muted); }
+    footer { padding: 28px 0; color: var(--muted); border-top: 1px solid var(--line); font-size: .88rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 760px) {
+      .hero, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 65px; gap: 28px; }
+      .projects { grid-template-columns: 1fr; }
+      .certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .navlinks { gap: 12px; font-size: .82rem; }
+      .project img { height: 205px; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      nav { align-items: flex-start; padding: 14px 0; flex-direction: column; }
+      .navlinks { width: 100%; justify-content: space-between; }
+      .course { grid-template-columns: 1fr; }
+      .certificates { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">WA<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#training">Training</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="eyebrow">Computer Engineering · Technology · Development</div>
+        <h1>Hi, I'm <canvas id="name-particles" class="name-particles" role="img" aria-label="Waqar Ahmed">Waqar Ahmed</canvas>.</h1>
+        <p class="intro">A Computer Engineering graduate interested in building practical technology solutions across software development, AI, computer architecture, networking and interactive applications. Explore a selection of my academic and personal projects below.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore Projects</a>
+          <a class="btn" href="https://github.com/wanishah589" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+          <a class="btn" href="https://linkedin.com/in/waqarahmed589" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="big">07</div>
+        <h3>Featured Projects</h3>
+        <p>Projects spanning intelligent applications, web development, game development, digital systems and computer networking.</p>
+      </aside>
+    </section>
+
+    <section class="wrap" id="about">
+      <div class="section-head">
+        <div class="eyebrow">A little about me</div>
+        <h2>About</h2>
+        <p>Engineering foundations with a hands-on approach to learning and building.</p>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <p>I completed a BE in Computer Engineering at NUST College of E&ME, Rawalpindi. My academic and personal work has given me experience exploring software, embedded and digital systems, networking, machine learning concepts and 3D game development.</p>
+          <p>I enjoy understanding how systems work, solving technical problems and turning ideas into working prototypes.</p>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0">Areas & Technologies</h3>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">C#</span><span class="tag">Unity</span>
+            <span class="tag">Blender</span><span class="tag">FPGA</span><span class="tag">Verilog</span>
+            <span class="tag">Computer Networks</span><span class="tag">AI / ML</span>
+            <span class="tag">Chatbots</span><span class="tag">Web Development</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="projects">
+      <div class="section-head">
+        <div class="eyebrow">Selected work</div>
+        <h2>Projects</h2>
+        <p>A selection of academic and personal projects. Select a project repository link once you add its URL.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <img src="images/pic1.png" alt="Brain-computer interface project screenshot" loading="lazy">
+          <div class="project-body">
+            <h3>Brain-Computer Interface (BCI)</h3>
+            <p>A project exploring brain-computer interface concepts and the interaction between neural signals and computing systems.</p>
+            <div class="tags"><span class="tag">BCI</span><span class="tag">Python</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/wani123.png" alt="Gilgit-Baltistan tours guide website screenshot" loading="lazy">
+          <div class="project-body">
+            <h3>GB Tours Guide Website</h3>
+            <p>A tourism guidance website focused on helping visitors explore destinations and travel information for Gilgit-Baltistan.</p>
+            <div class="tags"><span class="tag">Web Development</span><span class="tag">Tourism</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/pic_rasta100.png" alt="Rasta admission guidance chatbot screenshot" loading="lazy">
+          <div class="project-body">
+            <h3>Rasta – Admission Guidance Chatbot</h3>
+            <p>A chatbot designed to guide students through admission-related information and help them find relevant guidance.</p>
+            <div class="tags"><span class="tag">Chatbot</span><span class="tag">AI</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/pic9.png" alt="Multi-level car racing game screenshot" loading="lazy">
+          <div class="project-body">
+            <h3>Multi-Level Car Racing Game</h3>
+            <p>A multi-level racing game developed with a 3D workflow, combining gameplay development and 3D asset creation.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">Unity</span><span class="tag">Blender</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/pic6.png" alt="FPGA T-Rex game project screenshot" loading="lazy">
+          <div class="project-body">
+            <h3>T-Rex Game on FPGA</h3>
+            <p>An implementation of the classic T-Rex game as an FPGA-oriented project, using Python as described in the project work.</p>
+            <div class="tags"><span class="tag">FPGA</span><span class="tag">Python</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/pic5.png" alt="32-bit pipelined MIPS processor project screenshot" loading="lazy">
+          <div class="project-body">
+            <h3>32-Bit Pipelined MIPS Processor</h3>
+            <p>A processor design project focused on a 32-bit pipelined MIPS architecture and core computer-organization concepts.</p>
+            <div class="tags"><span class="tag">Computer Architecture</span><span class="tag">Digital Design</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="images/pic4.png" alt="IPv6 networking project with routers and switches screenshot" loading="lazy">
+          <div class="project-body">
+            <h3>IPv6 Networking Project</h3>
+            <p>A networking project involving IPv6 configuration and connectivity using routers and switches in a network topology.</p>
+            <div class="tags"><span class="tag">IPv6</span><span class="tag">Routers</span><span class="tag">Switches</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="training">
+      <div class="section-head">
+        <div class="eyebrow">Professional learning</div>
+        <h2>Training & Coursework</h2>
+      </div>
+      <div class="panel">
+        <div class="course">
+          <div>
+            <h3>CCNA: Introduction to Networks – Version 7.02</h3>
+            <p>Cisco Networking Academy · Instructor-Led Course</p>
+          </div>
+          <span class="status">Completed</span>
+        </div>
+        <div class="course-meta">
+          <span><strong>Institution:</strong> NUST School of Electrical Engineering and Computer Science (SEECS)</span>
+          <span><strong>Course dates:</strong> 11 Jan – 4 Feb 2025</span>
+          <span><strong>Completion:</strong> 10 Feb 2025</span>
+        </div>
+        <p style="margin:18px 0 0"><a class="textlink" href="https://www.netacad.com/profile?&amp;tab=learningHistory" target="_blank" rel="noopener noreferrer">View Cisco Networking Academy learning history ↗</a></p>
+      </div>
+    </section>
+
+    <section class="wrap" id="certificates">
+      <div class="section-head">
+        <div class="eyebrow">Credentials & learning</div>
+        <h2>Certificates</h2>
+        <p>Professional courses and technical certifications. Open an online credential or view the PDF certificate.</p>
+      </div>
+      <div class="certificates">
+        <article class="certificate">
+          <h3>Visual Elements of User Interface Design</h3>
+          <p>Coursera · UI Design</p>
+          <a href="https://coursera.org/share/cb298af164661f67cbd07e7b09bded78" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+        </article>
+        <article class="certificate">
+          <h3>UX Design Fundamentals</h3>
+          <p>Coursera · UX Design</p>
+          <a href="https://coursera.org/share/a51b1bc9781ee3a2beedade14b17d21d" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+        </article>
+        <article class="certificate">
+          <h3>Web Design: Strategy and Information Architecture</h3>
+          <p>Coursera · Web Design</p>
+          <a href="https://coursera.org/share/96e15b4f00653a1c81058233f7364d2e" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+        </article>
+        <article class="certificate">
+          <h3>Web Design: Wireframes to Prototypes</h3>
+          <p>Coursera · Web Design</p>
+          <a href="https://coursera.org/share/e2db1f2008623db14db56d685f792138" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+        </article>
+        <article class="certificate">
+          <h3>Applied Machine Learning Systems with FastAPI for Developers</h3>
+          <p>Coursera · Machine Learning & APIs</p>
+          <a href="https://coursera.org/share/4a8672d03682f3614c19cfd191200149" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+        </article>
+        <article class="certificate">
+          <h3>API Testing a Real Web Application via Postman</h3>
+          <p>Coursera · API Testing</p>
+          <a href="https://coursera.org/share/f888f6899a0a7ebc3c23576ced6a20db" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+        </article>
+        <article class="certificate">
+          <h3>GenAI for QA – Masterclass in Testing & Automation</h3>
+          <p>Coursera · QA & Test Automation</p>
+          <a href="https://coursera.org/share/ddf2cb2a619aebcce7776f5dc942070f" target="_blank" rel="noopener noreferrer">View certificate ↗</a>
+        </article>
+        <article class="certificate">
+          <h3>Programming Essentials in C++</h3>
+          <p>Partner / CPA · PDF certificate</p>
+          <a href="certificates/Partner-_CPA_-_Programming_Essentials_in_C--_certificate_waqarahmed398417-gmail-com_bb6a1886-e1de-4176-8fca-839bc5dbf404.pdf" target="_blank" rel="noopener noreferrer">View PDF certificate ↗</a>
+        </article>
+        <article class="certificate">
+          <h3>Cisco Networking Fundamentals</h3>
+          <p>Cisco · PDF certificate</p>
+          <a href="certificates/_certificate_waqarahmed398417-gmail-com_00ca12ea-386b-4b7a-b1f5-67f45fc73963.pdf" target="_blank" rel="noopener noreferrer">View PDF certificate ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="contact">
+      <div class="contact">
+        <div class="eyebrow">Let's connect</div>
+        <h2>Have a project or opportunity in mind?</h2>
+        <p>Feel free to connect with me through GitHub or LinkedIn.</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn primary" href="https://linkedin.com/in/waqarahmed589" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/wanishah589" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Waqar Ahmed</span>
+      <span>Designed and built with HTML & CSS</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    (() => {
+      const canvas = document.getElementById("name-particles");
+      if (!canvas || !canvas.getContext) return;
+
+      const ctx = canvas.getContext("2d", { alpha: true });
+      const sourceCanvas = document.createElement("canvas");
+      const sourceCtx = sourceCanvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx || !sourceCtx) return;
+
+      const label = "Waqar Ahmed";
+      const particles = [];
+      const pointer = { x: -1000, y: -1000, active: false };
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let width = 1;
+      let height = 1;
+      let pixelRatio = 1;
+      let animationFrame = 0;
+      let lastTime = 0;
+      let font = "";
+      let fontSize = 64;
+
+      const sampleGap = () => window.innerWidth < 480 ? 2.7 : 2.5;
+      const random = (min, max) => min + Math.random() * (max - min);
+
+      function buildParticles() {
+        const heading = canvas.closest("h1");
+        const headingStyle = getComputedStyle(heading);
+        fontSize = parseFloat(headingStyle.fontSize) || 64;
+        font = `800 ${fontSize}px ${headingStyle.fontFamily}`;
+
+        sourceCtx.font = font;
+        const metrics = sourceCtx.measureText(label);
+        const textWidth = Math.ceil(metrics.width);
+        const textHeight = Math.ceil(fontSize * 1.24);
+        const availableWidth = Math.max(120, heading.clientWidth);
+        const scale = Math.min(1, availableWidth / textWidth);
+
+        width = Math.ceil(textWidth * scale);
+        height = Math.ceil(textHeight * scale);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+
+        sourceCanvas.width = Math.max(1, Math.ceil(textWidth));
+        sourceCanvas.height = Math.max(1, textHeight);
+        sourceCtx.clearRect(0, 0, sourceCanvas.width, sourceCanvas.height);
+        sourceCtx.font = font;
+        sourceCtx.textBaseline = "middle";
+        sourceCtx.textAlign = "left";
+        sourceCtx.fillStyle = "#fff";
+        sourceCtx.fillText(label, 0, sourceCanvas.height / 2);
+
+        const image = sourceCtx.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height);
+        const gap = sampleGap();
+        const accentStart = sourceCtx.measureText("Waqar ").width * scale;
+        particles.length = 0;
+
+        for (let y = 0; y < sourceCanvas.height; y += gap) {
+          for (let x = 0; x < sourceCanvas.width; x += gap) {
+            const alpha = image.data[(Math.floor(y) * sourceCanvas.width + Math.floor(x)) * 4 + 3];
+            if (alpha > 110) {
+              const homeX = x * scale;
+              const homeY = y * scale;
+              particles.push({
+                x: homeX + random(-2, 2),
+                y: homeY + random(-2, 2),
+                homeX,
+                homeY,
+                vx: 0,
+                vy: 0,
+                phase: random(0, Math.PI * 2),
+                color: x * scale >= accentStart ? "#63d5c3" : "#edf3fb",
+                size: random(0.85, 1.65)
+              });
+            }
+          }
+        }
+
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(width * pixelRatio));
+        canvas.height = Math.max(1, Math.round(height * pixelRatio));
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+
+      function setPointer(event) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.active = true;
+      }
+
+      function releasePointer() {
+        pointer.active = false;
+      }
+
+      function render(time) {
+        const delta = Math.min((time - (lastTime || time)) / 16.67, 2);
+        lastTime = time;
+        ctx.clearRect(0, 0, width, height);
+
+        const radius = Math.max(76, Math.min(118, fontSize * 1.65));
+        const radiusSquared = radius * radius;
+        const reduced = reduceMotion.matches;
+
+        for (const particle of particles) {
+          const driftX = reduced ? 0 : Math.sin(time * 0.0007 + particle.phase) * 0.32;
+          const driftY = reduced ? 0 : Math.cos(time * 0.0008 + particle.phase) * 0.32;
+          let forceX = 0;
+          let forceY = 0;
+
+          if (pointer.active && !reduced) {
+            const dx = particle.x - pointer.x;
+            const dy = particle.y - pointer.y;
+            const distanceSquared = dx * dx + dy * dy;
+
+            if (distanceSquared < radiusSquared && distanceSquared > 0.01) {
+              const distance = Math.sqrt(distanceSquared);
+              const strength = (1 - distance / radius) * 2.8;
+              forceX = (dx / distance) * strength;
+              forceY = (dy / distance) * strength;
+            }
+          }
+
+          particle.vx += ((particle.homeX + driftX - particle.x) * 0.035 + forceX) * delta;
+          particle.vy += ((particle.homeY + driftY - particle.y) * 0.035 + forceY) * delta;
+          particle.vx *= Math.pow(0.84, delta);
+          particle.vy *= Math.pow(0.84, delta);
+          particle.x += particle.vx * delta;
+          particle.y += particle.vy * delta;
+
+          ctx.fillStyle = particle.color;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        animationFrame = requestAnimationFrame(render);
+      }
+
+      canvas.addEventListener("pointermove", setPointer, { passive: true });
+      canvas.addEventListener("pointerleave", releasePointer);
+      canvas.addEventListener("pointerup", releasePointer);
+      canvas.addEventListener("pointercancel", releasePointer);
+
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(buildParticles, 100);
+      }, { passive: true });
+
+      buildParticles();
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      animationFrame = requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
